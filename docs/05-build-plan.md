@@ -1,0 +1,55 @@
+# Build plan
+
+Target: **site complete within about a week of work**, well ahead of the spring 2027 edition.
+Built and run **locally**; cloud deployment comes later ([later.md](later.md)).
+
+## Day 1 - Foundations
+- [x] Next.js 16 + TypeScript + Tailwind + next-intl; EN / TR switch working.
+- [x] Hono API mounted at `/api/v1` (health endpoint, error shape); lint rule keeping UI and API
+  apart.
+- [x] Vitest: API test, translation-key parity test.
+- [x] Drizzle configured.
+- [x] **Postgres installed locally** (PostgreSQL 19; `bouldering` user and database, password in
+  `.env.local`).
+- [ ] Drizzle schema for every table in [02-data-model.md](02-data-model.md) (including `session`);
+  first migration with the audit triggers, the route-category trigger and the finalized-round
+  trigger on `ascent`.
+- [ ] Seed script: a 2027 edition with ~150 competitors in two categories, 35 open boulders, random
+  results, a semi and a final with separate boulders per category.
+
+## Day 2 - Scoring and public API
+- `api/scoring`: shared pot (pot and flash multiplier taken from the round), IFSC points, countback,
+  overall ranking - with tests from the worked examples in [03-scoring.md](03-scoring.md).
+- Public endpoints: editions, leaderboards, boulders, climbers; OpenAPI description.
+
+## Day 3 - Public pages
+- Overall leaderboard, round page, climber page, boulder page, registered climbers list - in both
+  languages, polling while a round is live.
+
+## Day 4 - Sign-up and staff competitors
+- Sign-up form + endpoint (age ≥ 13, minors notice, KVKK checkbox, honeypot, rate limit),
+  "check your email" page.
+- Email confirmation: `signup_request`, `sendEmail` printing to the log, verify page with its
+  button, person found or created by email, `ALREADY_REGISTERED`, cleanup of old requests. Tests:
+  a returning email gets a new competitor on the same person; a second sign-up for the same edition
+  is refused; an expired or used link is refused.
+- Staff login (own sessions); pending list, confirm / parental consent, desk registration, grade
+  overview.
+
+## Day 5 - Result entry
+- Open-round scorecard entry; semi/final judging page with retry when offline.
+
+## Day 6 - Admin
+- Editions page and **edition setup form** (creates the draft edition, rounds, boulders, grades);
+  publish.
+- Rounds, boulders, gym grades, start order, staff accounts.
+- Close round; **Finalize round** (saves `round_result`, promotes qualifiers) and reopen.
+- **Finalize edition** (saves `final_result`, edition becomes read-only) and reopen.
+- Public endpoints read saved results for finalized rounds and editions. Test: saved results equal
+  the live ones.
+
+## Day 7 - Polish
+- Phone testing, Turkish text review, empty states, error messages.
+
+## Later
+See [later.md](later.md): cloud deployment, payment, big-screen mode, and the rest.
