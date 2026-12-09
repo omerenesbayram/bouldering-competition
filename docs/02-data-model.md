@@ -363,7 +363,22 @@ Logging out deletes the row. Expired rows are ignored and cleaned up now and the
 | at | timestamptz | |
 
 Written by database triggers, so no code path can forget to log. Logging `round` and
-`competition` records who finalized or reopened what.
+`competition` records who finalized or reopened what. The trigger learns who is making the change
+from a per-transaction setting the API sets for every staff request
+(`set_config('app.staff_user_id', ..., true)`); without it, `staff_user_id` stays empty.
+
+## Where the rules are enforced
+
+The table definitions are in [api/db/schema.ts](../api/db/schema.ts). Rules that need to look at
+another table are triggers in [drizzle/0001_triggers.sql](../drizzle/0001_triggers.sql). Their
+errors use API error codes:
+
+| Code | Rule |
+|---|---|
+| `ROUTE_CATEGORY_NOT_ALLOWED` / `ROUTE_CATEGORY_REQUIRED` / `ROUTE_CATEGORY_OTHER_EDITION` | a boulder's category fits its round |
+| `ROUND_FINALIZED` | results of a finalized round cannot be added, changed or deleted |
+| `ASCENT_INVALID_FOR_ROUND` | open round: top_attempt 1 or 2 only; semi/final: attempts set, a top has a zone |
+| `ASCENT_WRONG_EDITION` / `ASCENT_WRONG_CATEGORY` | the competitor fits the boulder's edition and category |
 
 ## Where each number comes from
 

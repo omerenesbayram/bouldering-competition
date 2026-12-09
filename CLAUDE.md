@@ -55,7 +55,13 @@ the type definitions in `node_modules/hono/dist/types/`. In Next.js 16, `middlew
 - **API errors are codes** (`{ error: { code, message } }`, e.g. `BIB_TAKEN`), translated by the UI.
 - **All UI text goes through next-intl** (`messages/en.json`, `messages/tr.json`). Add every key to
   both; a test fails if they differ.
-- Schema changes are Drizzle migrations, never manual edits in the database.
+- Schema changes are Drizzle migrations, never manual edits in the database. Rules that need
+  another table are triggers in hand-written migrations (`drizzle-kit generate --custom`); they
+  raise the API error code as their message (e.g. `ROUND_FINALIZED`).
+- **Audit:** triggers write `audit_log`. A staff request must run in a transaction that first calls
+  `set_config('app.staff_user_id', <id>, true)`, or the log will not say who made the change.
+- `npm test` includes `api/db/database.test.ts`, which needs the local database migrated. It
+  rolls back everything it writes.
 
 ## Open-round encoding
 

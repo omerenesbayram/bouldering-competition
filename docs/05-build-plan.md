@@ -11,9 +11,10 @@ Built and run **locally**; cloud deployment comes later ([later.md](later.md)).
 - [x] Drizzle configured.
 - [x] **Postgres installed locally** (PostgreSQL 19; `bouldering` user and database, password in
   `.env.local`).
-- [ ] Drizzle schema for every table in [02-data-model.md](02-data-model.md) (including `session`);
-  first migration with the audit triggers, the route-category trigger and the finalized-round
-  trigger on `ascent`.
+- [x] Drizzle schema for every table in [02-data-model.md](02-data-model.md)
+  (`api/db/schema.ts`); migrations `drizzle/0000_initial_schema.sql` and the hand-written
+  `drizzle/0001_triggers.sql` (route category, ascent shape and finalized round, audit log).
+  Tested in `api/db/database.test.ts` against the local database.
 - [ ] Seed script: a 2027 edition with ~150 competitors in two categories, 35 open boulders, random
   results, a semi and a final with separate boulders per category.
 
