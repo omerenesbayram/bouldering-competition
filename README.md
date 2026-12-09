@@ -4,7 +4,7 @@ A website for a yearly gym bouldering competition: sign-up, live leaderboards, a
 and per boulder, and result entry for staff. Next.js pages on top of a separate Hono API, with
 Postgres.
 
-**Status:** project skeleton running locally; database and features next
+**Status:** skeleton, database schema and sample data done; scoring and pages next
 ([build plan](docs/05-build-plan.md)).
 
 ## Run it locally
@@ -27,14 +27,20 @@ Needs **Node 26** and **PostgreSQL 18 or newer** (developed on 19).
    CREATE DATABASE bouldering OWNER bouldering;
    ```
 
-3. Copy `.env.example` to `.env.local` and put that password into `DATABASE_URL`.
+3. Copy `.env.example` to `.env.local`. Put that password into `DATABASE_URL`, and choose a
+   password (12+ characters) for `SEED_STAFF_PASSWORD`.
 
-4. Install and start:
+4. Install, create the tables, fill in a sample 2027 edition, and start:
 
    ```powershell
    npm install
+   npm run db:migrate
+   npm run db:seed
    npm run dev
    ```
+
+   The sample data has staff logins `admin` and `referee` with the `SEED_STAFF_PASSWORD` password.
+   To start over with fresh sample data: `npm run db:seed -- --reset` (local databases only).
 
    Site: http://localhost:3000 · API: http://localhost:3000/api/v1/health
 

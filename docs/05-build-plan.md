@@ -15,8 +15,10 @@ Built and run **locally**; cloud deployment comes later ([later.md](later.md)).
   (`api/db/schema.ts`); migrations `drizzle/0000_initial_schema.sql` and the hand-written
   `drizzle/0001_triggers.sql` (route category, ascent shape and finalized round, audit log).
   Tested in `api/db/database.test.ts` against the local database.
-- [ ] Seed script: a 2027 edition with ~150 competitors in two categories, 35 open boulders, random
-  results, a semi and a final with separate boulders per category.
+- [x] Seed script (`npm run db:seed`, `scripts/seed.ts`): a 2027 edition with 150 sign-ups in two
+  categories (133 confirmed), 35 open boulders with random results, a semi and a final with
+  separate boulders per category, `admin` and `referee` logins. Same data on every run. The semi
+  and final have no climbers yet: they come from finalizing the open round (day 2 and day 6).
 
 ## Day 2 - Scoring and public API
 - `api/scoring`: shared pot (pot and flash multiplier taken from the round), IFSC points, countback,

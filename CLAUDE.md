@@ -30,6 +30,7 @@ the type definitions in `node_modules/hono/dist/types/`. In Next.js 16, `middlew
 | `npm run typecheck` | Generates Next.js route types, then `tsc` |
 | `npm run build` | Production build |
 | `npm run db:generate` / `db:migrate` | Drizzle migrations from `api/db/schema.ts` into `drizzle/` |
+| `npm run db:seed` (`-- --reset`) | Sample 2027 edition in the local database; `--reset` empties it first |
 
 ## Layout
 
