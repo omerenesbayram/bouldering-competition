@@ -52,7 +52,13 @@ the type definitions in `node_modules/hono/dist/types/`. In Next.js 16, `middlew
 - **`api/scoring` is pure functions with Vitest tests.** No database or HTTP code in it.
 - **Every ranking is per category** (Women, Men), and **everything is per edition** (year).
 - **Personal data** (`person`, and city / experience / grade on `competitor`) is returned
-  only by staff endpoints. Public endpoints use separate response types without those fields.
+  only by staff endpoints. Public endpoints use separate response types without those fields:
+  every public response is passed through its zod schema in `api/routes/public-schemas.ts`
+  (`sendJson`), which drops unlisted fields. New public endpoints must do the same, and be added
+  to `api/openapi.ts`.
+- **Request flow:** `api/routes/` (HTTP) → `api/results/` (database; computed vs saved results)
+  → `api/scoring/` (pure). Handlers get the database from `c.var.getDb()`, never `getDb()`
+  directly, so tests can pass a rolled-back transaction (`createApi({ getDatabase })`).
 - **API errors are codes** (`{ error: { code, message } }`, e.g. `BIB_TAKEN`), translated by the UI.
 - **All UI text goes through next-intl** (`messages/en.json`, `messages/tr.json`). Add every key to
   both; a test fails if they differ.

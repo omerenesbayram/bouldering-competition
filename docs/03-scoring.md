@@ -19,6 +19,11 @@ Every ranking is **per category** (Women, Men). Decisions are logged in [decisio
 - Open-round scores are shown and saved with 2 decimals (1000 / 3 = 333.33). Ranking compares the
   unrounded values, so rounding for display never creates or breaks a tie.
 
+- A boulder nobody in the category has topped yet shows the whole pot as its value: the first
+  climber to top it would get all of it.
+- Equal scores are compared to a millionth of a point, so tiny computer rounding errors in sums
+  like 1000 / 3 + 1000 / 3 never break a real tie.
+
 Example: boulder O-7 is topped by 5 women, 2 of whom flashed it. Value = 1000 / 5 = 200. The two
 flashers get 240 each, the other three 200 each.
 
@@ -46,8 +51,14 @@ attempt the boulder was topped.
 
 Scores are computed in tenths as integers (248 = 24.8) to avoid floating-point rounding surprises.
 
-*To verify against the current World Climbing rulebook before Phase 2, including whether failed
-attempts after the zone still count once a climber has topped.*
+Checked 2026-12-10 against World Climbing's published explanations of the current format: the
+deduction only applies to points the climber actually scores (a failed attempt costs 0.1 from the
+top or zone eventually reached), which is what is implemented. A top counts as a zone too. *Still
+to confirm in the 2026 rulebook: the 25-point value for a top.* It is one constant in
+`api/scoring/ifsc.ts`.
+
+Code: `api/scoring/open-round.ts`, `api/scoring/ifsc.ts`, `api/scoring/overall.ts`, tested in
+`api/scoring/scoring.test.ts`.
 
 ## Overall competition ranking (per category)
 
