@@ -41,30 +41,46 @@ small entry file.
 - Postgres runs locally (installed on Windows). Connection string in `.env.local`
   (`DATABASE_URL`), never committed.
 - `npm run db:migrate` applies migrations; `npm run db:seed` fills a fake 2027 edition.
-- `npm test` runs the scoring tests.
+- `npm test` runs the scoring tests, and the database and API tests against the local database.
 
 ## API contract
 
 - Versioned under `/api/v1`. JSON in and out. Validation with **zod**.
-- An **OpenAPI** description at `/api/v1/openapi.json`, generated from the zod schemas, so a mobile
-  app can generate a typed client.
+- An **OpenAPI** description at `/api/v1/openapi.json`, generated from the zod schemas
+  (`api/openapi.ts`), so a mobile app can generate a typed client.
 - Errors have one shape: `{ "error": { "code": "BIB_TAKEN", "message": "..." } }`. The UI
   translates codes.
+- **Every public response goes through its zod schema** (`api/routes/public-schemas.ts`) before
+  it is sent. Zod drops any field the schema does not list, so personal data cannot reach a
+  public response by accident.
+- How a request is answered: `api/routes/` (HTTP: parameters, errors, response shape) →
+  `api/results/` (loads from the database, decides computed vs saved) → `api/scoring/` (pure
+  functions).
 
 ### Endpoints (first cut)
 
-Public:
+Public (built on day 2). Endpoints with `?category=` return every category unless one is asked
+for, so a page with Women / Men tabs needs one request.
 
 | Method + path | Returns |
 |---|---|
-| `GET /editions` | All yearly editions, current one marked |
+| `GET /editions` | Published editions (not drafts), newest first, current one marked |
 | `GET /editions/{year}` | Edition, categories, rounds and their status |
-| `GET /editions/{year}/leaderboard?category=` | Overall ranking |
-| `GET /editions/{year}/rounds/{kind}/leaderboard?category=` | Round ranking |
+| `GET /editions/{year}/leaderboard?category=` | Overall ranking (`provisional` until the edition is finalized) |
+| `GET /editions/{year}/rounds/{kind}/leaderboard?category=` | Round ranking (`provisional` until the round is finalized) |
 | `GET /editions/{year}/rounds/{kind}/boulders?category=` | Boulders with tops, flashes, current value |
 | `GET /editions/{year}/boulders/{label}` | Who topped / flashed / zoned it, attempts |
-| `GET /editions/{year}/competitors?status=confirmed` | Registered climbers list (public fields) |
+| `GET /editions/{year}/competitors?category=` | Registered climbers list: confirmed only, public fields |
 | `GET /editions/{year}/competitors/{bib}` | Public profile + result on every boulder per round |
+| `GET /openapi.json` | The OpenAPI 3.1 description |
+
+Cache headers: `s-maxage=3` while results can change, `s-maxage=300` for finalized rounds and
+editions.
+
+Still to build (day 4):
+
+| Method + path | Returns |
+|---|---|
 | `GET /editions/{year}/registration` | Is sign-up open; form options |
 | `POST /editions/{year}/registrations` | Sign up. Bot-protected, rate-limited. Saves a `signup_request` and emails the link. Always answers `202 { "status": "check_email" }`, so it never reveals whether an email is already registered |
 | `POST /editions/{year}/registrations/verify` | `{ token }` from the emailed link. Creates the person (or finds them by email) and the `pending` competitor; returns the bib. Errors: `TOKEN_INVALID`, `TOKEN_EXPIRED`, `ALREADY_REGISTERED`, `REGISTRATION_CLOSED` |
@@ -208,7 +224,10 @@ staff pages are, like the public ones.
 bouldering-competition/
   api/                      Hono app - no Next.js or React imports
     app.ts                  builds the Hono app, mounts route groups
-    routes/                 public, staff, admin endpoints
+    env.ts                  what handlers reach through c.var (the database)
+    openapi.ts              builds /openapi.json from the zod schemas
+    routes/                 public, staff, admin endpoints + their zod response schemas
+    results/                loads results from the database and runs the scoring on them
     scoring/                pure scoring functions + *.test.ts
     db/
       schema.ts             Drizzle table definitions

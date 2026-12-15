@@ -146,7 +146,7 @@ Font grades (4, 5, 5+, 6A ... 8C+) are a fixed international scale, so they live
 | finalized_by | FK staff_user null | the admin who pressed it |
 
 The scoring settings live on the round, not in code, so changing them for a new edition never
-changes an older edition's results. IFSC points (25 / 10 / −0.1) stay in code: they are a fixed
+changes an older edition's results. World Climbing points (25 / 10 / −0.1) stay in code: they are a fixed
 international rule.
 
 **Round life cycle.**
@@ -305,7 +305,7 @@ One row per competitor in the round.
 | competitor_id | FK | |
 | category_id | FK | copied from the competitor, so a leaderboard is one simple query |
 | rank | int | rank in the round within the category, after countback |
-| score | numeric(10,2) | points as shown on the leaderboard (open: shared-pot points; semi/final: IFSC points) |
+| score | numeric(10,2) | points as shown on the leaderboard (open: shared-pot points; semi/final: World Climbing points) |
 | tops | int | |
 | flashes | int null | open round only |
 | zones | int null | semi/final only |

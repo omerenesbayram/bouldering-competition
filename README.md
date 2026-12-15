@@ -51,7 +51,7 @@ Needs **Node 26** and **PostgreSQL 18 or newer** (developed on 19).
 | [decisions.md](docs/decisions.md) | What has been decided, and what is still open |
 | [01-requirements.md](docs/01-requirements.md) | The competition format, users, sign-up form and pages |
 | [02-data-model.md](docs/02-data-model.md) | Database tables and how they relate |
-| [03-scoring.md](docs/03-scoring.md) | Open-round dynamic scoring, IFSC scoring, overall ranking |
+| [03-scoring.md](docs/03-scoring.md) | Open-round dynamic scoring, World Climbing scoring, overall ranking |
 | [04-architecture.md](docs/04-architecture.md) | API, pages, login, live updates, security, URLs |
 | [05-build-plan.md](docs/05-build-plan.md) | Day-by-day plan and progress |
 | [stack-comparison.md](docs/stack-comparison.md) | Next.js + Hono vs Django |
