@@ -55,7 +55,8 @@ the type definitions in `node_modules/hono/dist/types/`. In Next.js 16, `middlew
   only by staff endpoints. Public endpoints use separate response types without those fields:
   every public response is passed through its zod schema in `api/routes/public-schemas.ts`
   (`sendJson`), which drops unlisted fields. New public endpoints must do the same, and be added
-  to `api/openapi.ts`.
+  to `api/openapi.ts`. (`/health` and `/openapi.json` are the exceptions: they return no data
+  from the database.)
 - **Request flow:** `api/routes/` (HTTP) → `api/results/` (database; computed vs saved results)
   → `api/scoring/` (pure). Handlers get the database from `c.var.getDb()`, never `getDb()`
   directly, so tests can pass a rolled-back transaction (`createApi({ getDatabase })`).

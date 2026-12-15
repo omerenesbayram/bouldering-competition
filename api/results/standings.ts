@@ -163,7 +163,9 @@ export async function loadRoundStandings(
     .from(roundEntry)
     .innerJoin(competitor, eq(competitor.id, roundEntry.competitorId))
     .innerJoin(person, eq(person.id, competitor.personId))
-    .where(eq(roundEntry.roundId, theRound.id));
+    // Confirmed climbers only, like the public climbers list (decision P): someone withdrawn or
+    // rejected after being entered is no longer shown, and their tops no longer share the pot.
+    .where(and(eq(roundEntry.roundId, theRound.id), eq(competitor.status, "confirmed")));
 
   const routeIds = boulders.map((boulder) => boulder.routeId);
   const ascents =
@@ -173,8 +175,11 @@ export async function loadRoundStandings(
 
   // Countback in semi/final needs the previous round's saved ranks. The previous round is always
   // finalized before this one gets climbers, so round_result has them.
+  // edition.rounds is sorted by sequence, so the previous round is the one just before this one
+  // in that list - even if the sequence numbers have a gap (an edition without a semi-final).
   const previousRanks = new Map<string, number>();
-  const previousRound = edition.rounds.find((candidate) => candidate.sequence === theRound.sequence - 1);
+  const roundIndex = edition.rounds.findIndex((candidate) => candidate.id === theRound.id);
+  const previousRound = roundIndex > 0 ? edition.rounds[roundIndex - 1] : undefined;
   if (theRound.kind !== "open" && previousRound !== undefined) {
     const saved = await db
       .select({ competitorId: roundResult.competitorId, rank: roundResult.rank })
@@ -199,11 +204,13 @@ export async function loadRoundStandings(
 
   // A finalized round: the saved ranking is the official one. Use it for rank, score and
   // totals; the per-boulder details still come from the ascents above, which can no longer
-  // change.
+  // change. A climber without a saved row is not part of the official ranking, so they are
+  // left out rather than shown with a computed rank among the saved ones.
   if (theRound.status === "finalized") {
     const saved = await db.select().from(roundResult).where(eq(roundResult.roundId, theRound.id));
     const savedByCompetitor = new Map(saved.map((row) => [row.competitorId, row]));
     for (const standing of categories) {
+      standing.rows = standing.rows.filter((row) => savedByCompetitor.has(row.climber.competitorId));
       for (const row of standing.rows) {
         const savedRow = savedByCompetitor.get(row.climber.competitorId);
         if (savedRow !== undefined) {
@@ -264,7 +271,9 @@ function openRoundStanding(
     zones: null,
     topAttempts: null,
     zoneAttempts: null,
-    advanced: advances(row.rank, theRound.advanceCount),
+    // Nobody advances on 0 points: before the first tops everyone shares rank 1, and the climbers
+    // with no tops would otherwise all count as "within the places".
+    advanced: row.tops > 0 && advances(row.rank, theRound.advanceCount),
     boulders: row.boulders.map((boulder) => ({
       routeId: boulder.routeId,
       result: boulder.result,
@@ -324,7 +333,8 @@ function ifscStanding(
     zones: row.zones,
     topAttempts: row.topAttempts,
     zoneAttempts: row.zoneAttempts,
-    advanced: advances(row.rank, theRound.advanceCount),
+    // As in the open round: nobody advances on 0 points.
+    advanced: row.scoreTenths > 0 && advances(row.rank, theRound.advanceCount),
     boulders: row.boulders.map((boulder) => {
       let result: BoulderResult["result"] = "none";
       if (boulder.topAttempt !== null) {
