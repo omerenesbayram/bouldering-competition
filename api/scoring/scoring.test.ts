@@ -1,7 +1,7 @@
 // Tests for api/scoring, built from the worked examples in docs/03-scoring.md.
 
 import { describe, expect, it } from "vitest";
-import { boulderPointsTenths, scoreIfscRound } from "./ifsc";
+import { boulderPointsTenths, scoreWorldClimbingRound } from "./world-climbing";
 import { roundScore, scoreOpenRound, type OpenAscent } from "./open-round";
 import { computeOverall } from "./overall";
 import { advances, assignRanks } from "./ranking";
@@ -174,7 +174,7 @@ describe("open round", () => {
   });
 });
 
-describe("semi-final and final (IFSC)", () => {
+describe("semi-final and final (World Climbing)", () => {
   it("scores a boulder in tenths: top on attempt 3 = 24.8, zone on attempt 2 = 9.9", () => {
     expect(boulderPointsTenths({ zoneAttempt: 1, topAttempt: 3 })).toBe(248);
     expect(boulderPointsTenths({ zoneAttempt: 2, topAttempt: null })).toBe(99);
@@ -183,7 +183,7 @@ describe("semi-final and final (IFSC)", () => {
   });
 
   it("adds up a climber's boulders, tops, zones and attempts", () => {
-    const rows = scoreIfscRound({
+    const rows = scoreWorldClimbingRound({
       competitorIds: ["a"],
       routeIds: ["b1", "b2", "b3", "b4"],
       ascents: [
@@ -206,7 +206,7 @@ describe("semi-final and final (IFSC)", () => {
 
   it("breaks a tie by the better rank in the previous round (countback)", () => {
     const sameResult = { attempts: 2, zoneAttempt: 1, topAttempt: 2 };
-    const rows = scoreIfscRound({
+    const rows = scoreWorldClimbingRound({
       competitorIds: ["a", "b"],
       routeIds: ["b1"],
       ascents: [
@@ -223,7 +223,7 @@ describe("semi-final and final (IFSC)", () => {
   });
 
   it("shares the rank when the previous rank is equal too", () => {
-    const rows = scoreIfscRound({
+    const rows = scoreWorldClimbingRound({
       competitorIds: ["a", "b"],
       routeIds: ["b1"],
       ascents: [],
@@ -237,7 +237,7 @@ describe("semi-final and final (IFSC)", () => {
   });
 
   it("orders a round that has not started by the previous round's ranks", () => {
-    const rows = scoreIfscRound({
+    const rows = scoreWorldClimbingRound({
       competitorIds: ["a", "b", "c"],
       routeIds: ["b1"],
       ascents: [],

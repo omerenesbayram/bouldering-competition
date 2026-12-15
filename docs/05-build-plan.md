@@ -21,7 +21,7 @@ Built and run **locally**; cloud deployment comes later ([later.md](later.md)).
   and final have no climbers yet: they come from finalizing the open round (day 2 and day 6).
 
 ## Day 2 - Scoring and public API
-- [x] `api/scoring`: shared pot (pot and flash multiplier taken from the round), IFSC points,
+- [x] `api/scoring`: shared pot (pot and flash multiplier taken from the round), World Climbing points,
   countback, overall ranking - with tests from the worked examples in
   [03-scoring.md](03-scoring.md).
 - [x] Public endpoints: editions, leaderboards, boulders, climbers; OpenAPI description. Finalized

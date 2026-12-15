@@ -36,7 +36,7 @@ Things to explain to climbers (the site should say so on the open-round page):
 **Ties** (decided, may change): more tops wins, then more flashes; if still tied, they share the rank
 and both advance if the cut falls between them.
 
-## Semi-final and final: World Climbing (IFSC) points
+## Semi-final and final: World Climbing points
 
 Per climber per boulder the referee records attempts, the attempt the zone was reached, and the
 attempt the boulder was topped.
@@ -53,11 +53,10 @@ Scores are computed in tenths as integers (248 = 24.8) to avoid floating-point r
 
 Checked 2026-12-10 against World Climbing's published explanations of the current format: the
 deduction only applies to points the climber actually scores (a failed attempt costs 0.1 from the
-top or zone eventually reached), which is what is implemented. A top counts as a zone too. *Still
-to confirm in the 2026 rulebook: the 25-point value for a top.* It is one constant in
-`api/scoring/ifsc.ts`.
-
-Code: `api/scoring/open-round.ts`, `api/scoring/ifsc.ts`, `api/scoring/overall.ts`, tested in
+top or zone eventually reached), which is what is implemented. A top counts as a zone too. The
+25-point value for a top was confirmed on 2026-12-15. The point values are constants in
+`api/scoring/world-climbing.ts`.
+Code: `api/scoring/open-round.ts`, `api/scoring/world-climbing.ts`, `api/scoring/overall.ts`, tested in
 `api/scoring/scoring.test.ts`.
 
 ## Overall competition ranking (per category)

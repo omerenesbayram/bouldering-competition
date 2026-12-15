@@ -10,7 +10,7 @@ one wins and the other doc is out of date.
 |---|---|---|
 | 1 | Categories | **Men and Women, ranked separately.** |
 | 2 | Field size | **24 semi-finalists and 8 finalists per category.** |
-| 3 | Tie at a cut-off | **Countback, World Climbing (IFSC) style**: broken by the rank in the previous round. |
+| 3 | Tie at a cut-off | **Countback, World Climbing style**: broken by the rank in the previous round. |
 | 4 | Open-round tie (no previous round) | **More tops wins, then more flashes; if still tied, both advance.** May change later. |
 | 5 | Boulders per round | **Open round: shared by both categories. Semi and final: separate boulders per category.** |
 
@@ -25,7 +25,7 @@ one wins and the other doc is out of date.
 ### Semi-final and final
 | # | Question | Decision |
 |---|---|---|
-| 10 | Scoring | **Current World Climbing (IFSC) points: top 25, zone 10, −0.1 per failed attempt.** |
+| 10 | Scoring | **Current World Climbing points: top 25, zone 10, −0.1 per failed attempt.** |
 | 11 | Zones | **Every semi/final boulder has a zone hold.** |
 | 12 | Referees | **One referee per boulder.** |
 

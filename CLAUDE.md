@@ -60,6 +60,9 @@ the type definitions in `node_modules/hono/dist/types/`. In Next.js 16, `middlew
 - **Request flow:** `api/routes/` (HTTP) → `api/results/` (database; computed vs saved results)
   → `api/scoring/` (pure). Handlers get the database from `c.var.getDb()`, never `getDb()`
   directly, so tests can pass a rolled-back transaction (`createApi({ getDatabase })`).
+- **Call the federation World Climbing**, its current name, in code and docs (`WorldClimbing` in
+  type names, `worldClimbing` in variables, `world-climbing` in file names). Never use its old
+  abbreviation anywhere in the repository.
 - **API errors are codes** (`{ error: { code, message } }`, e.g. `BIB_TAKEN`), translated by the UI.
 - **All UI text goes through next-intl** (`messages/en.json`, `messages/tr.json`). Add every key to
   both; a test fails if they differ.

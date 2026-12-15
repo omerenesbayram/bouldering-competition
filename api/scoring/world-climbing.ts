@@ -1,4 +1,4 @@
-// Semi-final and final scoring: World Climbing (IFSC) points. See docs/03-scoring.md.
+// Semi-final and final scoring: World Climbing points. See docs/03-scoring.md.
 //
 //   top  = 25 points, minus 0.1 for each failed attempt before the top
 //   zone = 10 points (when not topped), minus 0.1 for each failed attempt before the zone
@@ -15,7 +15,7 @@ const ZONE_TENTHS = 100;
 const FAILED_ATTEMPT_TENTHS = 1;
 
 // One climber on one boulder. No row means not attempted yet.
-export type IfscAscent = {
+export type WorldClimbingAscent = {
   competitorId: string;
   routeId: string;
   attempts: number;
@@ -23,15 +23,15 @@ export type IfscAscent = {
   topAttempt: number | null; // attempt the boulder was topped
 };
 
-export type IfscRoundInput = {
+export type WorldClimbingRoundInput = {
   competitorIds: string[]; // everyone in the round in this category
   routeIds: string[]; // this category's boulders
-  ascents: IfscAscent[];
+  ascents: WorldClimbingAscent[];
   // Each climber's rank in the previous round, for countback. Missing = ranks last on a tie.
   previousRanks: Map<string, number>;
 };
 
-export type IfscBoulderResult = {
+export type WorldClimbingBoulderResult = {
   routeId: string;
   attempts: number;
   zoneAttempt: number | null;
@@ -39,7 +39,7 @@ export type IfscBoulderResult = {
   pointsTenths: number;
 };
 
-export type IfscRoundRow = {
+export type WorldClimbingRoundRow = {
   competitorId: string;
   rank: number;
   scoreTenths: number;
@@ -47,7 +47,7 @@ export type IfscRoundRow = {
   zones: number; // a top counts as a zone too
   topAttempts: number; // sum of the attempts the tops took
   zoneAttempts: number; // sum of the attempts the zones took
-  boulders: IfscBoulderResult[]; // only the boulders they attempted
+  boulders: WorldClimbingBoulderResult[]; // only the boulders they attempted
 };
 
 // Points for one boulder, in tenths.
@@ -65,11 +65,11 @@ export function boulderPointsTenths(ascent: {
   return 0;
 }
 
-export function scoreIfscRound(input: IfscRoundInput): IfscRoundRow[] {
+export function scoreWorldClimbingRound(input: WorldClimbingRoundInput): WorldClimbingRoundRow[] {
   const inCategory = new Set(input.competitorIds);
   const inRound = new Set(input.routeIds);
 
-  const rowsByCompetitor = new Map<string, Omit<IfscRoundRow, "rank">>();
+  const rowsByCompetitor = new Map<string, Omit<WorldClimbingRoundRow, "rank">>();
   for (const competitorId of input.competitorIds) {
     rowsByCompetitor.set(competitorId, {
       competitorId,

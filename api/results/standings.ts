@@ -22,7 +22,7 @@ import {
   roundResult,
   route,
 } from "../db/schema";
-import { scoreIfscRound } from "../scoring/ifsc";
+import { scoreWorldClimbingRound } from "../scoring/world-climbing";
 import { roundScore, scoreOpenRound } from "../scoring/open-round";
 import { computeOverall, type RoundRanks } from "../scoring/overall";
 import { advances } from "../scoring/ranking";
@@ -197,7 +197,7 @@ export async function loadRoundStandings(
       categories.push(openRoundStanding(theRound, theCategory.id, categoryClimbers, boulders, ascents));
     } else {
       categories.push(
-        ifscStanding(theRound, theCategory.id, categoryClimbers, boulders, ascents, previousRanks),
+        worldClimbingStanding(theRound, theCategory.id, categoryClimbers, boulders, ascents, previousRanks),
       );
     }
   }
@@ -298,7 +298,7 @@ function openRoundStanding(
   };
 }
 
-function ifscStanding(
+function worldClimbingStanding(
   theRound: RoundRow,
   categoryId: string,
   climbers: ClimberInfo[],
@@ -309,7 +309,7 @@ function ifscStanding(
   const categoryBoulders = boulders.filter((boulder) => boulder.categoryId === categoryId);
   const competitorIds = climbers.map((climber) => climber.competitorId);
 
-  const rows = scoreIfscRound({
+  const rows = scoreWorldClimbingRound({
     competitorIds,
     routeIds: categoryBoulders.map((boulder) => boulder.routeId),
     // In semi/final, attempts is always filled in (a database trigger checks it).
