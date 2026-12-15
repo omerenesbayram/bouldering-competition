@@ -1,6 +1,7 @@
 // The outermost layout for every page. The language ([locale]) is the first part of every URL,
 // so this layout is also where the <html lang="..."> attribute and the translations are set up.
 
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -36,7 +37,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900">
         <NextIntlClientProvider>
           <header className="flex justify-end p-4">
-            <LanguageSwitch />
+            {/* The switch reads the current address, which for pages like /2027/climbers/12 is
+                only known in the browser; <Suspense> lets the rest of the page be built ahead. */}
+            <Suspense fallback={null}>
+              <LanguageSwitch />
+            </Suspense>
           </header>
           {children}
         </NextIntlClientProvider>

@@ -5,9 +5,112 @@
   },
   "Home": {
     "title": "Bouldering Competition",
-    "subtitle": "Live leaderboards, climber and boulder pages, and registration - coming soon."
+    "noEditions": "No competition has been published yet."
   },
   "LanguageSwitch": {
     "label": "Language"
+  },
+  "Common": {
+    "loading": "Loading…",
+    "provisional": "Provisional results: they can still change until the organizers finalize them.",
+    "refreshFailed": "Could not refresh the results. Showing the last ones received; trying again…"
+  },
+  "Errors": {
+    "EDITION_NOT_FOUND": "There is no competition for this year.",
+    "ROUND_NOT_FOUND": "This round does not exist.",
+    "CATEGORY_NOT_FOUND": "This category does not exist.",
+    "BOULDER_NOT_FOUND": "There is no boulder with this label.",
+    "COMPETITOR_NOT_FOUND": "There is no climber with this bib number.",
+    "NOT_FOUND": "Page not found.",
+    "NETWORK_ERROR": "No connection. Check your internet and try again.",
+    "HTTP_ERROR": "Something went wrong. Please try again.",
+    "INTERNAL_ERROR": "Something went wrong. Please try again."
+  },
+  "Edition": {
+    "overall": "Overall",
+    "climbers": "Climbers",
+    "navigation": "Competition pages",
+    "category": "Category",
+    "tryAnotherYear": "Check the year in the address, or go to the <home>home page</home>."
+  },
+  "Overall": {
+    "title": "Overall ranking",
+    "rank": "Rank",
+    "climber": "Climber",
+    "club": "Club",
+    "reached": "Reached",
+    "empty": "No results yet."
+  },
+  "Round": {
+    "name": {
+      "open": "Open round",
+      "semi": "Semi-final",
+      "final": "Final"
+    },
+    "status": {
+      "upcoming": "Upcoming",
+      "live": "Live",
+      "closed": "Checking results",
+      "finalized": "Final results"
+    },
+    "openExplanation": "Each boulder shares {pot} points among the climbers in your category who top it. A flash scores {multiplier}× that share.",
+    "openScoresDrop": "The more climbers top a boulder, the less it is worth, so scores can go down during the week.",
+    "rank": "Rank",
+    "climber": "Climber",
+    "points": "Points",
+    "tops": "Tops",
+    "flashes": "Flashes",
+    "zones": "Zones",
+    "attemptsToTopsZones": "Attempts (top / zone)",
+    "advanced": "Qualified",
+    "wouldAdvance": "Qualifying",
+    "noClimbers": "No climbers in this round yet.",
+    "boulders": "Boulders",
+    "topsCount": "{count, plural, one {# top} other {# tops}}",
+    "flashesCount": "{count, plural, one {# flash} other {# flashes}}",
+    "zonesCount": "{count, plural, one {# zone} other {# zones}}",
+    "value": "A top is worth"
+  },
+  "Result": {
+    "flash": "Flash",
+    "top": "Top",
+    "topOnAttempt": "Top in {attempt}",
+    "zone": "Zone",
+    "zoneOnAttempt": "Zone in {attempt}",
+    "attempts": "{count, plural, one {# attempt} other {# attempts}}"
+  },
+  "Climbers": {
+    "title": "Registered climbers",
+    "search": "Search by name, bib or club",
+    "count": "{count, plural, one {# climber} other {# climbers}}",
+    "climber": "Climber",
+    "club": "Club",
+    "empty": "No confirmed climbers yet.",
+    "noMatch": "No climber matches your search."
+  },
+  "Climber": {
+    "noResults": "No results yet.",
+    "provisional": "Provisional: can still change until the round is finalized.",
+    "boulder": "Boulder",
+    "result": "Result"
+  },
+  "Boulder": {
+    "title": "Boulder {label}",
+    "valueNow": "A top is worth {points} points",
+    "result": "Result",
+    "noTops": "Nobody has topped this boulder yet.",
+    "noResults": "No results yet."
+  },
+  "Colors": {
+    "yellow": "Yellow",
+    "blue": "Blue",
+    "red": "Red",
+    "green": "Green",
+    "purple": "Purple",
+    "black": "Black",
+    "white": "White",
+    "orange": "Orange",
+    "pink": "Pink",
+    "gray": "Gray"
   }
 }

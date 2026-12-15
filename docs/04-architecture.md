@@ -168,8 +168,15 @@ Used only for the sign-up confirmation link (decision 30).
 
 ## Live updates
 
-**Polling.** Leaderboard and boulder pages re-fetch from the API every ~5 seconds while a round is
-`live`, and stop when it is not. Public `GET` responses carry a short cache header
+**Polling.** Leaderboard, climber and boulder pages re-fetch from the API every ~5 seconds while a
+round's results can change (`live`, or `closed` while admins check them), and stop once it is
+finalized. Polling pauses while the browser tab is hidden and catches up when it is shown again;
+a failed refresh keeps the last results on screen with a warning. (`lib/use-api.ts`)
+
+**Public pages load their data in the browser.** Each page under `/[locale]/[year]` is a static
+shell; the edition (`components/edition/EditionProvider.tsx`) and the results are fetched from the
+API after it loads, exactly as a mobile app would. Pages export `instant = false`, which tells
+Next.js not to expect server-prepared content there. Public `GET` responses carry a short cache header
 (`s-maxage=3`), so a CDN placed in front later absorbs the finals-night crowd. No websockets, no
 connection limits.
 

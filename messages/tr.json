@@ -1,13 +1,116 @@
 {
   "Metadata": {
-    "title": "Boulder Yarışması",
-    "description": "Salon boulder yarışması için canlı sonuçlar, sıralamalar ve kayıt."
+    "title": "Bouldering Yarışması",
+    "description": "Salon bouldering yarışması için canlı sonuçlar, sıralamalar ve kayıt."
   },
   "Home": {
-    "title": "Boulder Yarışması",
-    "subtitle": "Canlı sıralamalar, sporcu ve problem sayfaları ve kayıt - çok yakında."
+    "title": "Bouldering Yarışması",
+    "noEditions": "Henüz yayımlanmış bir yarışma yok."
   },
   "LanguageSwitch": {
     "label": "Dil"
+  },
+  "Common": {
+    "loading": "Yükleniyor…",
+    "provisional": "Geçici sonuçlar: organizatörler kesinleştirene kadar değişebilir.",
+    "refreshFailed": "Sonuçlar yenilenemedi. Son alınan sonuçlar gösteriliyor; tekrar deneniyor…"
+  },
+  "Errors": {
+    "EDITION_NOT_FOUND": "Bu yıl için bir yarışma yok.",
+    "ROUND_NOT_FOUND": "Böyle bir tur yok.",
+    "CATEGORY_NOT_FOUND": "Böyle bir kategori yok.",
+    "BOULDER_NOT_FOUND": "Bu etikette bir boulder yok.",
+    "COMPETITOR_NOT_FOUND": "Bu göğüs numarasıyla bir sporcu yok.",
+    "NOT_FOUND": "Sayfa bulunamadı.",
+    "NETWORK_ERROR": "Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.",
+    "HTTP_ERROR": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+    "INTERNAL_ERROR": "Bir sorun oluştu. Lütfen tekrar deneyin."
+  },
+  "Edition": {
+    "overall": "Genel",
+    "climbers": "Sporcular",
+    "navigation": "Yarışma sayfaları",
+    "category": "Kategori",
+    "tryAnotherYear": "Adresteki yılı kontrol edin ya da <home>ana sayfaya</home> gidin."
+  },
+  "Overall": {
+    "title": "Genel sıralama",
+    "rank": "Sıra",
+    "climber": "Sporcu",
+    "club": "Kulüp",
+    "reached": "Ulaştığı tur",
+    "empty": "Henüz sonuç yok."
+  },
+  "Round": {
+    "name": {
+      "open": "Açık tur",
+      "semi": "Yarı final",
+      "final": "Final"
+    },
+    "status": {
+      "upcoming": "Yakında",
+      "live": "Canlı",
+      "closed": "Sonuçlar kontrol ediliyor",
+      "finalized": "Kesin sonuçlar"
+    },
+    "openExplanation": "Her boulder, kategorinizde onu topa çıkaran sporcular arasında {pot} puanı paylaştırır. Flash, bu payın {multiplier} katı puan alır.",
+    "openScoresDrop": "Bir boulder'ı ne kadar çok sporcu topa çıkarırsa değeri o kadar düşer; bu yüzden puanlar hafta boyunca azalabilir.",
+    "rank": "Sıra",
+    "climber": "Sporcu",
+    "points": "Puan",
+    "tops": "Top",
+    "flashes": "Flash",
+    "zones": "Zone",
+    "attemptsToTopsZones": "Deneme (top / zone)",
+    "advanced": "Tur atladı",
+    "wouldAdvance": "Tur atlıyor",
+    "noClimbers": "Bu turda henüz sporcu yok.",
+    "boulders": "Boulder'lar",
+    "topsCount": "{count} top",
+    "flashesCount": "{count} flash",
+    "zonesCount": "{count} zone",
+    "value": "Bir top'un değeri"
+  },
+  "Result": {
+    "flash": "Flash",
+    "top": "Top",
+    "topOnAttempt": "Top ({attempt}. deneme)",
+    "zone": "Zone",
+    "zoneOnAttempt": "Zone ({attempt}. deneme)",
+    "attempts": "{count} deneme"
+  },
+  "Climbers": {
+    "title": "Kayıtlı sporcular",
+    "search": "Ad, göğüs numarası veya kulüple ara",
+    "count": "{count} sporcu",
+    "climber": "Sporcu",
+    "club": "Kulüp",
+    "empty": "Henüz onaylanmış sporcu yok.",
+    "noMatch": "Aramanızla eşleşen sporcu yok."
+  },
+  "Climber": {
+    "noResults": "Henüz sonuç yok.",
+    "provisional": "Geçici: tur kesinleşene kadar değişebilir.",
+    "boulder": "Boulder",
+    "result": "Sonuç"
+  },
+  "Boulder": {
+    "title": "Boulder {label}",
+    "valueNow": "Bir top şu an {points} puan",
+    "result": "Sonuç",
+    "noTops": "Bu boulder'ı henüz kimse topa çıkarmadı.",
+    "noResults": "Henüz sonuç yok."
+  },
+  "Colors": {
+    "yellow": "Sarı",
+    "blue": "Mavi",
+    "red": "Kırmızı",
+    "green": "Yeşil",
+    "purple": "Mor",
+    "black": "Siyah",
+    "white": "Beyaz",
+    "orange": "Turuncu",
+    "pink": "Pembe",
+    "gray": "Gri"
   }
 }
