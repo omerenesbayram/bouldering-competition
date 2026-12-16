@@ -66,6 +66,7 @@ export const editionDetail = z
     isCurrent: z.boolean(),
     registrationOpensAt: z.string().nullable(),
     registrationClosesAt: z.string().nullable(),
+    registrationOpen: z.boolean().describe("Whether the public sign-up form is open right now"),
     categories: z.array(categoryInfo),
     rounds: z.array(roundInfo),
   })
@@ -222,12 +223,63 @@ export const competitorDetail = z
   })
   .meta({ id: "CompetitorDetail" });
 
+// ---------------------------------------------------------------------------------------------
+// Sign-up
+// ---------------------------------------------------------------------------------------------
+
+// GET /editions/{year}/registration
+export const registrationInfo = z
+  .object({
+    year: z.number().int(),
+    name: z.string(),
+    open: z.boolean().describe("Whether the sign-up form can be submitted right now"),
+    opensAt: z.string().nullable(),
+    closesAt: z.string().nullable(),
+    minimumAge: z.number().int(),
+    adultAge: z.number().int().describe("Below this age a parent must sign a consent form at the desk"),
+    ageReferenceDate: z.string().describe("Ages are counted on this day (YYYY-MM-DD)"),
+    categories: z.array(categoryInfo.extend({ gender: z.enum(["female", "male"]) })),
+    experienceOptions: z.array(z.string()),
+    fontGrades: z.array(z.string()).describe("Easiest first"),
+    gymGrades: z
+      .array(
+        z.object({
+          code: z.string(),
+          nameEn: z.string(),
+          nameTr: z.string(),
+          colorHex: z.string(),
+        }),
+      )
+      .describe("The gym's colour grades, easiest first"),
+  })
+  .meta({ id: "RegistrationInfo" });
+
+// POST /editions/{year}/registrations - always the same answer, so it never reveals whether an
+// email address is already registered (decision 34).
+export const signupAccepted = z
+  .object({ status: z.literal("check_email") })
+  .meta({ id: "SignupAccepted" });
+
+// POST /editions/{year}/registrations/verify
+export const signupVerified = z
+  .object({
+    year: z.number().int(),
+    bib: z.number().int(),
+    category: z.string(),
+    minor: z.boolean().describe("Under 18: a parent must sign a consent form at the desk"),
+  })
+  .meta({ id: "SignupVerified" });
+
 // The error shape every endpoint uses.
 export const apiError = z
   .object({
     error: z.object({
       code: z.string().describe("Stable code for programs, e.g. EDITION_NOT_FOUND"),
       message: z.string().describe("A plain-English hint for developers"),
+      fields: z
+        .array(z.string())
+        .optional()
+        .describe("VALIDATION_ERROR only: the request fields that were wrong"),
     }),
   })
   .meta({ id: "ApiError" });

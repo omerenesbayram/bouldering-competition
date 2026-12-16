@@ -23,10 +23,13 @@ export type ApiResult<T> = {
   data: T | undefined; // the latest good answer (kept while a later refresh fails)
   error: ApiRequestError | undefined; // the latest failure, cleared by the next success
   loading: boolean; // true until the first answer (or failure) for this path
+  reload: () => void; // ask again now, e.g. after the page changed something
 };
 
 export function useApi<T>(path: string | null, refreshMs: number | null = null): ApiResult<T> {
   const [state, setState] = useState<ApiState<T>>({ path: null });
+  // Bumped by reload(). It is one of the effect's inputs below, so changing it starts a new load.
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     if (path === null) {
@@ -94,7 +97,7 @@ export function useApi<T>(path: string | null, refreshMs: number | null = null):
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [path, refreshMs]);
+  }, [path, refreshMs, version]);
 
   // State left over from another path (the page just changed) does not count.
   const isCurrent = state.path === path;
@@ -102,6 +105,7 @@ export function useApi<T>(path: string | null, refreshMs: number | null = null):
     data: isCurrent ? state.data : undefined,
     error: isCurrent ? state.error : undefined,
     loading: path !== null && !isCurrent,
+    reload: () => setVersion((previous) => previous + 1),
   };
 }
 

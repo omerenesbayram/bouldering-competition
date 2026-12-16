@@ -34,14 +34,14 @@ Built and run **locally**; cloud deployment comes later ([later.md](later.md)).
   current edition. Category tabs are kept in the URL (`?category=women`).
 
 ## Day 4 - Sign-up and staff competitors
-- Sign-up form + endpoint (age ≥ 13, minors notice, KVKK checkbox, honeypot, rate limit),
-  "check your email" page.
-- Email confirmation: `signup_request`, `sendEmail` printing to the log, verify page with its
+- [x] Sign-up form + endpoint (age ≥ 13, minors notice, KVKK checkbox with a privacy notice page,
+  honeypot, rate limit per IP and per email), "check your email" page.
+- [x] Email confirmation: `signup_request`, `sendEmail` printing to the log, verify page with its
   button, person found or created by email, `ALREADY_REGISTERED`, cleanup of old requests. Tests:
   a returning email gets a new competitor on the same person; a second sign-up for the same edition
   is refused; an expired or used link is refused.
-- Staff login (own sessions); pending list, confirm / parental consent, desk registration, grade
-  overview.
+- [x] Staff login (own sessions, rate-limited); pending list, confirm / parental consent, desk
+  registration, grade overview. Confirming enters the climber into the open round.
 
 ## Day 5 - Result entry
 - Open-round scorecard entry; semi/final judging page with retry when offline.

@@ -46,7 +46,8 @@ const BOULDERS_PER_CATEGORY = 4; // in the semi-final and in the final
 const WOMEN = 60;
 const MEN = 90;
 
-const REGISTRATION_OPENS = new Date("2027-01-15T09:00:00+03:00");
+// Opens in December 2026, so the sign-up form can be tried out locally now.
+const REGISTRATION_OPENS = new Date("2026-12-01T09:00:00+03:00");
 const REGISTRATION_CLOSES = new Date("2027-03-20T23:59:00+03:00");
 const OPEN_ROUND_STARTS = new Date("2027-04-01T10:00:00+03:00");
 const OPEN_ROUND_ENDS = new Date("2027-04-08T22:00:00+03:00");

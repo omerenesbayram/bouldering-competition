@@ -4,11 +4,11 @@
 // public-schemas.ts, which drops anything not listed there.
 
 import { Hono, type Context } from "hono";
-import { HTTPException } from "hono/http-exception";
 import { desc, inArray } from "drizzle-orm";
-import type { z } from "zod";
 import { competition } from "../db/schema";
 import type { ApiEnv } from "../env";
+import { notFound, sendJson, type Freshness } from "../http";
+import { registrationIsOpen } from "../registration/rules";
 import {
   loadConfirmedClimbers,
   loadOverall,
@@ -34,32 +34,7 @@ import {
 // Helpers
 // ---------------------------------------------------------------------------------------------
 
-// How long a cache in front of the API (a CDN, later) may reuse a response.
-//   "live": 3 seconds - pages poll every ~5 seconds while a round is live, and on finals night a
-//           CDN then answers almost every request without reaching the server.
-//   "settled": 5 minutes - finalized results change only if an admin reopens a round.
-type Freshness = "live" | "settled";
-
-function sendJson<Schema extends z.ZodType>(
-  c: Context<ApiEnv>,
-  schema: Schema,
-  data: z.input<Schema>,
-  freshness: Freshness,
-) {
-  // parse() checks the shape and drops every field the schema does not list.
-  const body = schema.parse(data);
-  const seconds = freshness === "live" ? 3 : 300;
-  c.header("Cache-Control", `public, max-age=0, s-maxage=${seconds}`);
-  return c.json(body as object);
-}
-
-// Stops the request with a 404 and an error code (the onError handler in app.ts turns it into
-// { error: { code, message } }).
-function notFound(code: string): never {
-  throw new HTTPException(404, { message: code });
-}
-
-async function editionFromRequest(c: Context<ApiEnv>): Promise<Edition> {
+export async function editionFromRequest(c: Context<ApiEnv>): Promise<Edition> {
   const year = Number(c.req.param("year"));
   if (!Number.isInteger(year)) {
     notFound("EDITION_NOT_FOUND");
@@ -107,7 +82,7 @@ function toPublicClimber(edition: Edition, climber: ClimberInfo) {
   };
 }
 
-function isoOrNull(date: Date | null): string | null {
+export function isoOrNull(date: Date | null): string | null {
   return date === null ? null : date.toISOString();
 }
 
@@ -163,6 +138,7 @@ publicRoutes.get("/editions/:year", async (c) => {
       isCurrent: edition.isCurrent,
       registrationOpensAt: isoOrNull(edition.registrationOpensAt),
       registrationClosesAt: isoOrNull(edition.registrationClosesAt),
+      registrationOpen: registrationIsOpen(edition),
       categories: edition.categories.map((theCategory) => ({
         code: theCategory.code,
         nameEn: theCategory.nameEn,

@@ -1,7 +1,8 @@
 "use client";
 
-// The edition's navigation bar: overall leaderboard, one link per round, registered climbers.
-// The current page's link is highlighted.
+// The edition's navigation bar: overall leaderboard, one link per round, registered climbers,
+// and "Sign up" while registration is open. The current page's link is highlighted. A quiet
+// "Staff" link at the end leads to the staff login.
 
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -23,13 +24,21 @@ export default function EditionNav({ edition }: { edition: EditionDetail }) {
     })),
     { href: `${base}/climbers`, label: t("climbers"), status: undefined },
   ];
+  if (edition.registrationOpen) {
+    links.push({ href: `${base}/register`, label: t("signUp"), status: undefined });
+  }
 
   return (
     <div className="border-b border-zinc-200 bg-white">
       <div className="mx-auto w-full max-w-4xl px-4 pt-2">
-        <Link href={base} className="text-lg font-semibold">
-          {edition.name}
-        </Link>
+        <div className="flex items-baseline justify-between gap-2">
+          <Link href={base} className="text-lg font-semibold">
+            {edition.name}
+          </Link>
+          <Link href={`${base}/staff/competitors`} className="text-xs text-zinc-500 hover:underline">
+            {t("staff")}
+          </Link>
+        </div>
         <nav aria-label={t("navigation")} className="-mx-1 mt-2 flex gap-1 overflow-x-auto pb-2">
           {links.map((link) => {
             const isCurrent = pathname === link.href;

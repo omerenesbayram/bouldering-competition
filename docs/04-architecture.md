@@ -77,23 +77,24 @@ for, so a page with Women / Men tabs needs one request.
 Cache headers: `s-maxage=3` while results can change, `s-maxage=300` for finalized rounds and
 editions.
 
-Still to build (day 4):
+Sign-up (built on day 4). `GET /editions/{year}` also says `registrationOpen`.
 
 | Method + path | Returns |
 |---|---|
-| `GET /editions/{year}/registration` | Is sign-up open; form options |
-| `POST /editions/{year}/registrations` | Sign up. Bot-protected, rate-limited. Saves a `signup_request` and emails the link. Always answers `202 { "status": "check_email" }`, so it never reveals whether an email is already registered |
-| `POST /editions/{year}/registrations/verify` | `{ token }` from the emailed link. Creates the person (or finds them by email) and the `pending` competitor; returns the bib. Errors: `TOKEN_INVALID`, `TOKEN_EXPIRED`, `ALREADY_REGISTERED`, `REGISTRATION_CLOSED` |
+| `GET /editions/{year}/registration` | Is sign-up open; form options (categories, experience, Font and gym grades, age rules) |
+| `POST /editions/{year}/registrations` | Sign up. Honeypot field, rate-limited per IP and per email. Saves a `signup_request` and emails the link. Always answers `202 { "status": "check_email" }`, so it never reveals whether an email is already registered. Errors: `VALIDATION_ERROR` (with `fields`), `AGE_TOO_YOUNG`, `REGISTRATION_CLOSED`, `RATE_LIMITED` |
+| `POST /editions/{year}/registrations/verify` | `{ token }` from the emailed link. Creates the person (or finds them by email) and the `pending` competitor; returns the bib. Errors: `TOKEN_INVALID`, `TOKEN_USED`, `TOKEN_EXPIRED`, `ALREADY_REGISTERED`, `REGISTRATION_CLOSED` |
 
-Staff (referee or admin):
+Staff (referee or admin). Built on day 4, except result entry. Staff responses carry personal
+data, go through their schema in `api/routes/staff-schemas.ts`, and are sent `no-store`.
 
 | Method + path | Does |
 |---|---|
-| `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` | Staff session |
-| `GET /editions/{year}/staff/competitors?search=&status=` | List with personal data |
-| `POST /editions/{year}/staff/competitors` | Register someone at the desk |
-| `PATCH /editions/{year}/staff/competitors/{bib}` | Edit details, record parental consent, confirm / reject |
-| `GET /editions/{year}/staff/grade-overview` | Grade counts per category for route setters |
+| `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` | Staff session. Login is rate-limited per IP; one `LOGIN_FAILED` for every kind of failure |
+| `GET /editions/{year}/staff/competitors?search=&status=` | List with personal data, pending first |
+| `POST /editions/{year}/staff/competitors` | Register someone at the desk (same form, no email step). Starts `pending` |
+| `PATCH /editions/{year}/staff/competitors/{bib}` | Edit details, record parental consent, apply or dismiss a returning climber's changed name / birthday, confirm / reject / withdraw. Confirming checks age and parental consent (`PARENTAL_CONSENT_REQUIRED`) and enters the climber into the open round |
+| `GET /editions/{year}/staff/grade-overview` | Grade counts per category (pending and confirmed) for route setters |
 | `PUT /editions/{year}/ascents/{bib}/{label}` | Set one result. Open: `{ "result": "flash" \| "top" \| "none" }`. Semi/final: `{ attempts, zoneAttempt, topAttempt }` |
 | `GET /editions/{year}/rounds/{kind}/judging/{label}` | Start list for a boulder with current results |
 
@@ -147,6 +148,7 @@ semi/final), which admins can edit before publishing, along with colours.
 Our own, small and standard:
 
 - Staff accounts in `staff_user` with a password hash (**bcrypt**). Admins create referee accounts.
+  (Until the admin pages exist, `npm run db:seed` creates an `admin` and a `referee` login.)
 - Logging in creates a row in a `session` table and sets an **httpOnly, SameSite cookie** with a
   random token. The table stores only a SHA-256 hash of the token. The API checks it on every
   staff request. Logging out deletes the row; sessions expire after about 12 hours.
@@ -160,7 +162,8 @@ Used only for the sign-up confirmation link (decision 30).
 - `api/email/` has one function, `sendEmail({ to, subject, text, html })`, behind which the
   sender can be swapped.
 - **Locally** the sender prints the email, link included, to the server log - nothing leaves the
-  machine. A real email service (SMTP or an email API) is chosen with hosting ([later.md](later.md)).
+  machine. The link starts with `PUBLIC_SITE_URL` (default `http://localhost:3000`), never with
+  the address the request came in on. A real email service (SMTP or an email API) is chosen with hosting ([later.md](later.md)).
 - The email is in the language the form was filled in.
 - The verify page shows a **"Confirm my sign-up" button** that sends the token; opening the link
   alone does not register anyone. Some mail programs open links on their own to scan them, and
@@ -239,8 +242,10 @@ bouldering-competition/
     db/
       schema.ts             Drizzle table definitions
       client.ts             database connection
-    auth/                   password hashing, sessions, role checks
-    email/                  sendEmail(); prints to the log locally
+    http.ts                 sendJson (response through its schema), error codes, reading bodies
+    auth/                   password hashing, sessions, tokens, rate limits
+    email/                  sendEmail(); prints to the log locally; email texts (EN / TR)
+    registration/           sign-up rules (pure, tested) and creating / changing competitors
   app/                      Next.js pages
     [locale]/[year]/...     page routes (URLs above)
     api/v1/[[...route]]/route.ts   mounts the Hono app - the only web → api import

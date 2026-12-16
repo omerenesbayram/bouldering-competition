@@ -24,14 +24,32 @@
     "NOT_FOUND": "Sayfa bulunamadı.",
     "NETWORK_ERROR": "Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.",
     "HTTP_ERROR": "Bir sorun oluştu. Lütfen tekrar deneyin.",
-    "INTERNAL_ERROR": "Bir sorun oluştu. Lütfen tekrar deneyin."
+    "INTERNAL_ERROR": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+    "VALIDATION_ERROR": "Bazı cevaplar eksik ya da geçersiz. Lütfen işaretli alanları kontrol edin.",
+    "JSON_REQUIRED": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+    "AGE_TOO_YOUNG": "Sporcular yarışmanın ilk günü en az 13 yaşında olmalıdır.",
+    "REGISTRATION_CLOSED": "Kayıtlar kapandı.",
+    "RATE_LIMITED": "Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.",
+    "TOKEN_INVALID": "Bu onay bağlantısı geçersiz. E-postadaki bağlantının tamamını açtığınızdan emin olun.",
+    "TOKEN_USED": "Bu bağlantı zaten kullanıldı. Kaydınız onaylandı; başka bir şey yapmanıza gerek yok.",
+    "TOKEN_EXPIRED": "Bu bağlantının süresi doldu (bağlantılar 24 saat geçerlidir). Yeni bir bağlantı için formu tekrar doldurun.",
+    "ALREADY_REGISTERED": "Bu e-posta adresi bu yarışmaya zaten kayıtlı.",
+    "LOGIN_FAILED": "Kullanıcı adı ya da şifre yanlış.",
+    "UNAUTHENTICATED": "Lütfen giriş yapın.",
+    "PARENTAL_CONSENT_REQUIRED": "18 yaşından küçükler, bir veli onay formunu imzaladıktan sonra onaylanabilir. Önce \"Veli onayı alındı\" kutusunu işaretleyin.",
+    "EMAIL_TAKEN": "Bu e-posta adresini başka bir sporcu kullanıyor.",
+    "COMPETITOR_HAS_RESULTS": "Bu sporcunun sonuçları var; kategorisi değiştirilemez.",
+    "ROUND_FINALIZED": "Açık tur kesinleşti; artık kimse eklenemez.",
+    "EDITION_FINALIZED": "Bu yarışma kesinleşti ve artık değiştirilemez."
   },
   "Edition": {
     "overall": "Genel",
     "climbers": "Sporcular",
     "navigation": "Yarışma sayfaları",
     "category": "Kategori",
-    "tryAnotherYear": "Adresteki yılı kontrol edin ya da <home>ana sayfaya</home> gidin."
+    "tryAnotherYear": "Adresteki yılı kontrol edin ya da <home>ana sayfaya</home> gidin.",
+    "signUp": "Kayıt ol",
+    "staff": "Görevli"
   },
   "Overall": {
     "title": "Genel sıralama",
@@ -114,5 +132,145 @@
     "orange": "Turuncu",
     "pink": "Pembe",
     "gray": "Gri"
+  },
+  "Signup": {
+    "title": "Kayıt ol",
+    "closesAt": "Kayıtlar {date} tarihinde kapanır.",
+    "notOpenYet": "Kayıtlar {date} tarihinde açılacak.",
+    "closed": "Kayıtlar kapandı.",
+    "ageRules": "Sporcular en az {minimum} yaşında olmalıdır. {adult} yaşından küçük müsün? Yarışabilmen için bir velinin masada yüz yüze onay formu imzalaması gerekir.",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "gender": "Cinsiyet",
+    "genderOption": {
+      "female": "Kadın",
+      "male": "Erkek"
+    },
+    "genderHint": "Kategorini belirler (Kadınlar ya da Erkekler).",
+    "birthDate": "Doğum tarihi",
+    "minimumAge": "Yarışmanın ilk günü en az {age} yaşında olmalısın.",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "city": "Şehir",
+    "club": "Kulüp",
+    "optional": "isteğe bağlı",
+    "experience": "Tırmanış deneyimi",
+    "experienceOption": {
+      "lt1": "1 yıldan az",
+      "y1_2": "1-2 yıl",
+      "y3_5": "3-5 yıl",
+      "y6_10": "6-10 yıl",
+      "gt10": "10 yıldan fazla"
+    },
+    "grade": "Tırmandığın en zor boulder derecesi",
+    "gradeHint": "Rota kurucuların boulder'ları planlamasına yardımcı olur. İki listeden birinden seç.",
+    "gradeFont": "Font skalası",
+    "gradeGym": "Salon renkleri",
+    "gradeOrEasier": "{grade} ya da daha kolay",
+    "gradeOrHarder": "{grade} ya da daha zor",
+    "gradeUnknown": "Bilmiyorum / belirtmek istemiyorum",
+    "consentPublic": "<privacy>Aydınlatma metnini</privacy> okudum; bilgilerimin yarışmanın düzenlenmesi için işlenmesini kabul ediyorum.",
+    "checkField": "Lütfen bu cevabı kontrol et.",
+    "submit": "Kayıt ol",
+    "sending": "Gönderiliyor…",
+    "checkEmailTitle": "E-postanı kontrol et",
+    "checkEmailText": "{email} adresine bir e-posta gönderdik. Kaydını tamamlamak için içindeki bağlantıyı aç ve \"Kaydımı onayla\" düğmesine bas.",
+    "checkEmailHint": "Bağlantı 24 saat geçerlidir. Onaylayana kadar kayıt yapılmaz. Birkaç dakika içinde e-posta gelmezse spam klasörüne bak.",
+    "checkEmailAgain": "Adres yanlış mı? Formu tekrar doldur"
+  },
+  "Verify": {
+    "title": "Kaydını onayla",
+    "intro": "{edition} kaydını tamamlamak için düğmeye bas.",
+    "confirm": "Kaydımı onayla",
+    "confirming": "Onaylanıyor…",
+    "doneTitle": "Kaydın alındı",
+    "bib": "Göğüs numaran:",
+    "nextStep": "Tırmanmadan önce kaydını onaylatmak için salondaki masaya gel. O zamana kadar adın sporcu listesinde görünmez.",
+    "bringParent": "18 yaşından küçüksün: masaya bir velinle gel. Velinin onay formunu yüz yüze imzalaması gerekiyor.",
+    "listHint": "Görevliler kaydını onayladığında <list>kayıtlı sporcular listesinde</list> görünürsün.",
+    "signUpAgain": "Kayıt formuna git"
+  },
+  "Staff": {
+    "badge": "Görevli",
+    "competitors": "Sporcular",
+    "grades": "Derece dağılımı",
+    "logout": "Çıkış yap",
+    "loginTitle": "Görevli girişi",
+    "username": "Kullanıcı adı",
+    "password": "Şifre",
+    "login": "Giriş yap",
+    "loggingIn": "Giriş yapılıyor…"
+  },
+  "Desk": {
+    "title": "Sporcular",
+    "registerButton": "Masada kayıt",
+    "registerTitle": "Sporcu kaydet",
+    "consentDesk": "Sporcu aydınlatma metnini okudu ve bilgilerinin işlenmesini kabul ediyor.",
+    "register": "Kaydet",
+    "registered": "{name}, {bib} numarayla kaydedildi. Her şey kontrol edildiğinde aşağıdan onaylayın.",
+    "cancel": "Vazgeç",
+    "search": "Ad, numara, e-posta, telefon, kulüp ya da şehirle ara",
+    "statusFilter": "Durum",
+    "allStatuses": "Tüm durumlar",
+    "status": {
+      "pending": "Bekliyor",
+      "confirmed": "Onaylandı",
+      "rejected": "Reddedildi",
+      "withdrawn": "Çekildi"
+    },
+    "minor": "18 yaş altı ({age})",
+    "born": "Doğum",
+    "notVerified": "doğrulanmadı",
+    "selfSignup": "Çevrimiçi kayıt",
+    "registeredBy": "Kaydeden: {name}",
+    "confirmedBy": "onaylayan: {name}",
+    "changesTitle": "Bu yılki kayıtta farklı yazılmış - sporcuyla kontrol edin:",
+    "applyChanges": "Yeni bilgileri kullan",
+    "dismissChanges": "Eski bilgileri koru",
+    "parentalConsent": "Veli onayı alındı",
+    "needsConsent": "Önce veli onayını işaretleyin",
+    "confirm": "Onayla",
+    "backToPending": "Beklemeye al",
+    "reject": "Reddet",
+    "withdraw": "Çekildi",
+    "edit": "Düzenle",
+    "save": "Kaydet",
+    "editHint": "Ad, doğum tarihi, cinsiyet, e-posta ve telefon kişiye aittir; katıldığı her yıl için değişir.",
+    "ageNote": "Yaşlar yarışmanın ilk günü olan {date} tarihine göre hesaplanır.",
+    "empty": "Eşleşen sporcu yok."
+  },
+  "Grades": {
+    "title": "Derece dağılımı",
+    "counted": "{count} sporcu sayıldı (bekleyen ve onaylanan).",
+    "font": "Font skalası",
+    "gym": "Salon renkleri",
+    "unknown": "Bilmiyor / belirtmedi"
+  },
+  "Privacy": {
+    "title": "Aydınlatma metni",
+    "what": {
+      "title": "Hangi bilgileri topluyoruz",
+      "text": "Kayıt olurken: adın, cinsiyetin, doğum tarihin, telefonun, e-postan, şehrin, kulübün, tırmanış deneyimin ve en zor derecen. Yarışma sırasında: her boulder'daki sonuçların."
+    },
+    "why": {
+      "title": "Neden",
+      "text": "Yarışmayı düzenlemek için: yaşını kontrol etmek, seni doğru kategoriye koymak, etkinlikle ilgili sana ulaşmak, boulder'ları planlamak ve sonuçları yayımlamak."
+    },
+    "who": {
+      "title": "Kimler görür",
+      "text": "Doğum tarihini, telefonunu, e-postanı, şehrini, deneyimini ve dereceni yalnızca salonun yarışma görevlileri görür. Bunlar herkese açık sayfalarda asla gösterilmez."
+    },
+    "public": {
+      "title": "Herkese açık olanlar",
+      "text": "Görevliler kaydını onayladıktan sonra adın, göğüs numaran, kategorin, kulübün ve sonuçların sitede gösterilir."
+    },
+    "howLong": {
+      "title": "Ne kadar saklıyoruz",
+      "text": "E-postayla onaylanmayan kayıt istekleri birkaç gün sonra silinir. Kaydın ve sonuçların yarışma sonuçlarıyla birlikte saklanır; böylece sonraki yıllarda geçmişin gösterilebilir."
+    },
+    "rights": {
+      "title": "Hakların",
+      "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında verilerini görmeyi, düzeltilmesini ya da silinmesini isteyebilirsin. Masadaki görevlilere sor ya da salonla iletişime geç."
+    }
   }
 }

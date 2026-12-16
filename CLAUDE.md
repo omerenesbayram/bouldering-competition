@@ -74,8 +74,11 @@ the type definitions in `node_modules/hono/dist/types/`. In Next.js 16, `middlew
   raise the API error code as their message (e.g. `ROUND_FINALIZED`).
 - **Audit:** triggers write `audit_log`. A staff request must run in a transaction that first calls
   `set_config('app.staff_user_id', <id>, true)`, or the log will not say who made the change.
-- `npm test` includes `api/db/database.test.ts`, which needs the local database migrated. It
-  rolls back everything it writes.
+  `staffTransaction(c, ...)` in `api/auth/session.ts` does this; staff endpoints sit behind
+  `requireStaff` and answer through their schemas in `api/routes/staff-schemas.ts`.
+- `npm test` includes `api/db/database.test.ts` and the API tests, which need the local database
+  migrated. They roll back everything they write (`withTestApi` in `api/test-support.ts`, which
+  also collects the emails the API "sends").
 
 ## Open-round encoding
 
