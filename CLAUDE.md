@@ -57,6 +57,9 @@ the type definitions in `node_modules/hono/dist/types/`. In Next.js 16, `middlew
   (`sendJson`), which drops unlisted fields. New public endpoints must do the same, and be added
   to `api/openapi.ts`. (`/health` and `/openapi.json` are the exceptions: they return no data
   from the database.)
+- **The pages keep a copy of the API's response shapes** in `lib/api-types.ts` (the import
+  boundary keeps them out of `api/`). When a schema in `api/routes/public-schemas.ts` changes,
+  update that file too.
 - **Request flow:** `api/routes/` (HTTP) → `api/results/` (database; computed vs saved results)
   → `api/scoring/` (pure). Handlers get the database from `c.var.getDb()`, never `getDb()`
   directly, so tests can pass a rolled-back transaction (`createApi({ getDatabase })`).

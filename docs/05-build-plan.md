@@ -29,8 +29,9 @@ Built and run **locally**; cloud deployment comes later ([later.md](later.md)).
   database, including a check that no personal data reaches a public response.
 
 ## Day 3 - Public pages
-- Overall leaderboard, round page, climber page, boulder page, registered climbers list - in both
-  languages, polling while a round is live.
+- [x] Overall leaderboard, round page, climber page, boulder page, registered climbers list - in
+  both languages, polling while a round's results can change. The home page sends visitors to the
+  current edition. Category tabs are kept in the URL (`?category=women`).
 
 ## Day 4 - Sign-up and staff competitors
 - Sign-up form + endpoint (age ≥ 13, minors notice, KVKK checkbox, honeypot, rate limit),
