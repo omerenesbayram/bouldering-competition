@@ -20,7 +20,15 @@ import StatusBadge from "../StatusBadge";
 // for an unknown one.
 export default function BoulderView() {
   const params = useParams<{ label: string }>();
-  return <BoulderContent label={decodeURIComponent(params.label)} />;
+  // decodeURIComponent throws on a malformed address (a stray "%", say). Use the label as it is
+  // then: the API answers BOULDER_NOT_FOUND, which the page shows as a message.
+  let label = params.label;
+  try {
+    label = decodeURIComponent(params.label);
+  } catch {
+    // Keep the raw label.
+  }
+  return <BoulderContent label={label} />;
 }
 
 function BoulderContent({ label }: { label: string }) {
@@ -62,7 +70,8 @@ function BoulderContent({ label }: { label: string }) {
         </Link>
         {data.category !== null && ` · ${categoryName(data.category)}`}
       </p>
-      <ResultsNotice provisional={false} refreshError={error} />
+      {/* Results (and an open-round top's value) can still change until the round is finalized. */}
+      <ResultsNotice provisional={canChange(data.round.status)} refreshError={error} />
 
       {data.categories.map((category) => (
         <section key={category.code} className="mb-6 rounded bg-white p-4 shadow-sm">

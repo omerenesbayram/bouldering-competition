@@ -144,7 +144,9 @@ function RoundContent({ kind }: { kind: RoundKind }) {
       )}
 
       <h2 className="mt-8 mb-3 text-xl font-semibold">{t("boulders")}</h2>
+      {boulders.loading && <Loading />}
       {boulders.data === undefined && boulders.error !== undefined && <ErrorMessage code={boulders.error.code} />}
+      {boulders.data !== undefined && boulderStats.length === 0 && <p className="text-zinc-500">{t("noBoulders")}</p>}
       {boulderStats.length > 0 && (
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
           {boulderStats.map((boulder) => (

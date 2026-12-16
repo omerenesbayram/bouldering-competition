@@ -38,8 +38,12 @@ export function useApi<T>(path: string | null, refreshMs: number | null = null):
     // page moved on (another path, or the component was removed).
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    // True while a request is waiting for its answer. There must only ever be one chain of
+    // load -> wait -> load; a second load() started meanwhile would start a second chain.
+    let inFlight = false;
 
     async function load() {
+      inFlight = true;
       try {
         const data = await getJson<T>(currentPath);
         if (!cancelled) {
@@ -58,6 +62,7 @@ export function useApi<T>(path: string | null, refreshMs: number | null = null):
           }));
         }
       }
+      inFlight = false;
       scheduleNext();
     }
 
@@ -74,7 +79,8 @@ export function useApi<T>(path: string | null, refreshMs: number | null = null):
     }
 
     function onVisible() {
-      if (document.visibilityState === "visible" && refreshMs !== null) {
+      // If a request is already running, it schedules the next one when it finishes.
+      if (document.visibilityState === "visible" && refreshMs !== null && !inFlight) {
         clearTimeout(timer);
         void load();
       }

@@ -23,8 +23,10 @@ export function ClimberLink({ climber }: { climber: PublicClimber }) {
 // A boulder's label linking to its page, with a dot in its hold colour.
 export function BoulderLink({ label, color }: { label: string; color: string | null }) {
   const edition = useEdition();
+  // Encoded, so a label with "/", "?", "#" or "%" stays one part of the address; BoulderView
+  // decodes it again.
   return (
-    <Link href={`/${edition.year}/boulders/${label}`} className="inline-flex items-center gap-1.5 font-medium hover:underline">
+    <Link href={`/${edition.year}/boulders/${encodeURIComponent(label)}`} className="inline-flex items-center gap-1.5 font-medium hover:underline">
       <HoldColor color={color} />
       {label}
     </Link>

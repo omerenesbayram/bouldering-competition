@@ -86,10 +86,15 @@ function ClimberContent({ bib }: { bib: string }) {
                 <dd className="inline">{round.zones}</dd>
               </div>
             )}
+            {/* A <dl> may only hold <div>, <dt> and <dd>, so the badge is a <dd> too; its <dt>
+                is for screen readers only. */}
             {round.advanced && (
-              <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-800">
-                {round.provisional ? tRound("wouldAdvance") : tRound("advanced")}
-              </span>
+              <div>
+                <dt className="sr-only">{tRound("advancedLabel")}</dt>
+                <dd className="inline rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-800">
+                  {round.provisional ? tRound("wouldAdvance") : tRound("advanced")}
+                </dd>
+              </div>
             )}
           </dl>
           {round.provisional && <p className="mb-2 text-xs text-zinc-500">{t("provisional")}</p>}

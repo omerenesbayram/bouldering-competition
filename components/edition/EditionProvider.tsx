@@ -7,7 +7,7 @@
 // It also draws the edition's navigation bar, and shows a "not found" message for a year that
 // has no published edition.
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -51,8 +51,8 @@ export function useRoundStatus(kind: RoundKind) {
   return edition.rounds.find((candidate) => candidate.kind === kind)?.status;
 }
 
-// While a round is running, check the edition every 30 seconds, so the pages notice a round
-// going live (and start refreshing their results) without a reload.
+// Until the edition is finalized, check it every 30 seconds, so the pages notice a round going
+// live (and start refreshing their results) without a reload. A finalized edition cannot change.
 const EDITION_REFRESH_MS = 30_000;
 
 export default function EditionProvider({ children }: { children: ReactNode }) {
@@ -60,7 +60,19 @@ export default function EditionProvider({ children }: { children: ReactNode }) {
   const params = useParams<{ year: string }>();
   const year = params.year;
 
-  const { data, error, loading } = useApi<EditionDetail>(`/editions/${year}`, EDITION_REFRESH_MS);
+  // Whether the edition we last received was finalized. It has to be kept in state: useApi needs
+  // the refresh interval before the answer that decides it is known.
+  const [finalized, setFinalized] = useState(false);
+  const { data, error, loading } = useApi<EditionDetail>(
+    `/editions/${year}`,
+    finalized ? null : EDITION_REFRESH_MS,
+  );
+  // React's way to update state from what this render received (not in an effect): it re-renders
+  // at once with the new value. While another year loads, data is undefined, so polling resumes.
+  const isFinalized = data?.status === "finalized";
+  if (isFinalized !== finalized) {
+    setFinalized(isFinalized);
+  }
 
   if (data === undefined) {
     if (loading) {
