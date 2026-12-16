@@ -7,9 +7,25 @@ import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { ApiRequestError, sendJson } from "@/lib/api-client";
 import { useEdition } from "../edition/EditionProvider";
 import ErrorMessage from "../ErrorMessage";
+
+// The router below adds the current language itself, so "/en/2027/..." would become
+// "/en/en/2027/..." (a 404). Links from outside the page (bookmarks, a typed address) can carry
+// the language, so drop it here.
+function withoutLocale(path: string): string {
+  for (const locale of routing.locales) {
+    if (path === `/${locale}`) {
+      return "/";
+    }
+    if (path.startsWith(`/${locale}/`)) {
+      return path.slice(locale.length + 1);
+    }
+  }
+  return path;
+}
 
 export default function StaffLoginView() {
   const t = useTranslations("Staff");
@@ -25,7 +41,7 @@ export default function StaffLoginView() {
   // otherwise send staff to another website after they log in.
   const next =
     nextParam !== null && nextParam.startsWith("/") && !nextParam.startsWith("//")
-      ? nextParam
+      ? withoutLocale(nextParam)
       : `/${edition.year}/staff/competitors`;
 
   async function submit(event: FormEvent) {
