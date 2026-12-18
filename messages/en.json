@@ -24,14 +24,32 @@
     "NOT_FOUND": "Page not found.",
     "NETWORK_ERROR": "No connection. Check your internet and try again.",
     "HTTP_ERROR": "Something went wrong. Please try again.",
-    "INTERNAL_ERROR": "Something went wrong. Please try again."
+    "INTERNAL_ERROR": "Something went wrong. Please try again.",
+    "VALIDATION_ERROR": "Some answers are missing or not valid. Please check the marked fields.",
+    "JSON_REQUIRED": "Something went wrong. Please try again.",
+    "AGE_TOO_YOUNG": "Climbers must be at least 13 years old on the first day of the competition.",
+    "REGISTRATION_CLOSED": "Registration is closed.",
+    "RATE_LIMITED": "Too many attempts. Please wait a while and try again.",
+    "TOKEN_INVALID": "This confirmation link is not valid. Please check that you opened the whole link from the email.",
+    "TOKEN_USED": "This link has already been used. Your sign-up is confirmed; you do not need to do anything else.",
+    "TOKEN_EXPIRED": "This link has expired (links work for 24 hours). Please fill in the form again to get a new one.",
+    "ALREADY_REGISTERED": "This email address is already registered for this competition.",
+    "LOGIN_FAILED": "Wrong username or password.",
+    "UNAUTHENTICATED": "Please log in.",
+    "PARENTAL_CONSENT_REQUIRED": "Under-18s can only be confirmed after a parent has signed the consent form. Tick \"Parental consent received\" first.",
+    "EMAIL_TAKEN": "Another climber already uses this email address.",
+    "COMPETITOR_HAS_RESULTS": "This climber already has results, so their category cannot change.",
+    "ROUND_FINALIZED": "The open round is finalized; nobody can be added to it any more.",
+    "EDITION_FINALIZED": "This competition is finalized and can no longer be changed."
   },
   "Edition": {
     "overall": "Overall",
     "climbers": "Climbers",
     "navigation": "Competition pages",
     "category": "Category",
-    "tryAnotherYear": "Check the year in the address, or go to the <home>home page</home>."
+    "tryAnotherYear": "Check the year in the address, or go to the <home>home page</home>.",
+    "signUp": "Sign up",
+    "staff": "Staff"
   },
   "Overall": {
     "title": "Overall ranking",
@@ -114,5 +132,145 @@
     "orange": "Orange",
     "pink": "Pink",
     "gray": "Gray"
+  },
+  "Signup": {
+    "title": "Sign up",
+    "closesAt": "Registration closes on {date}.",
+    "notOpenYet": "Registration opens on {date}.",
+    "closed": "Registration is closed.",
+    "ageRules": "Climbers must be at least {minimum} years old. Under {adult}? A parent must sign a consent form in person at the desk before you can compete.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "gender": "Gender",
+    "genderOption": {
+      "female": "Woman",
+      "male": "Man"
+    },
+    "genderHint": "This decides your category (Women or Men).",
+    "birthDate": "Birthday",
+    "minimumAge": "You must be at least {age} on the first day of the competition.",
+    "phone": "Phone",
+    "email": "Email",
+    "city": "City",
+    "club": "Club",
+    "optional": "optional",
+    "experience": "Climbing experience",
+    "experienceOption": {
+      "lt1": "Less than 1 year",
+      "y1_2": "1-2 years",
+      "y3_5": "3-5 years",
+      "y6_10": "6-10 years",
+      "gt10": "More than 10 years"
+    },
+    "grade": "Highest boulder grade you have climbed",
+    "gradeHint": "Helps the route setters plan the boulders. Pick from either list.",
+    "gradeFont": "Font scale",
+    "gradeGym": "Gym colours",
+    "gradeOrEasier": "{grade} or easier",
+    "gradeOrHarder": "{grade} or harder",
+    "gradeUnknown": "I don't know / prefer not to say",
+    "consentPublic": "I have read the <privacy>privacy notice</privacy> and agree that my details are processed to organise the competition.",
+    "checkField": "Please check this answer.",
+    "submit": "Sign up",
+    "sending": "Sending…",
+    "checkEmailTitle": "Check your email",
+    "checkEmailText": "We sent an email to {email}. Open the link in it and press \"Confirm my sign-up\" to complete your registration.",
+    "checkEmailHint": "The link works for 24 hours. Nothing is registered until you confirm. No email after a few minutes? Check your spam folder.",
+    "checkEmailAgain": "Wrong address? Fill in the form again"
+  },
+  "Verify": {
+    "title": "Confirm your sign-up",
+    "intro": "Press the button to complete your sign-up for {edition}.",
+    "confirm": "Confirm my sign-up",
+    "confirming": "Confirming…",
+    "doneTitle": "You are signed up",
+    "bib": "Your bib number:",
+    "nextStep": "Come to the desk at the gym to confirm your entry before you climb. Until then your name is not on the climbers list.",
+    "bringParent": "You are under 18: bring a parent to the desk. They need to sign the consent form in person.",
+    "listHint": "Once the staff confirm you, you appear on the <list>registered climbers list</list>.",
+    "signUpAgain": "Go to the sign-up form"
+  },
+  "Staff": {
+    "badge": "Staff",
+    "competitors": "Competitors",
+    "grades": "Grade overview",
+    "logout": "Log out",
+    "loginTitle": "Staff login",
+    "username": "Username",
+    "password": "Password",
+    "login": "Log in",
+    "loggingIn": "Logging in…"
+  },
+  "Desk": {
+    "title": "Competitors",
+    "registerButton": "Register at the desk",
+    "registerTitle": "Register a climber",
+    "consentDesk": "The climber has read the privacy notice and agrees that their details are processed.",
+    "register": "Register",
+    "registered": "Registered {name} with bib {bib}. Confirm them below once everything is checked.",
+    "cancel": "Cancel",
+    "search": "Search by name, bib, email, phone, club or city",
+    "statusFilter": "Status",
+    "allStatuses": "All statuses",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "minor": "Under 18 ({age})",
+    "born": "Born",
+    "notVerified": "not verified",
+    "selfSignup": "Signed up online",
+    "registeredBy": "Registered by {name}",
+    "confirmedBy": "confirmed by {name}",
+    "changesTitle": "Typed differently on this year's sign-up - check with the climber:",
+    "applyChanges": "Use the new details",
+    "dismissChanges": "Keep the old details",
+    "parentalConsent": "Parental consent received",
+    "needsConsent": "Tick parental consent first",
+    "confirm": "Confirm",
+    "backToPending": "Back to pending",
+    "reject": "Reject",
+    "withdraw": "Withdrawn",
+    "edit": "Edit",
+    "save": "Save",
+    "editHint": "Name, birthday, gender, email and phone belong to the person and change for every year they took part.",
+    "ageNote": "Ages are counted on {date}, the first day of the competition.",
+    "empty": "No competitors match."
+  },
+  "Grades": {
+    "title": "Grade overview",
+    "counted": "{count, plural, one {# climber} other {# climbers}} counted (pending and confirmed).",
+    "font": "Font scale",
+    "gym": "Gym colours",
+    "unknown": "Don't know / not said"
+  },
+  "Privacy": {
+    "title": "Privacy notice",
+    "what": {
+      "title": "What we collect",
+      "text": "When you sign up: your name, gender, birthday, phone, email, city, club, climbing experience and highest grade. During the competition: your results on each boulder."
+    },
+    "why": {
+      "title": "Why",
+      "text": "To organise the competition: to check your age, put you in the right category, contact you about the event, plan the boulders, and publish the results."
+    },
+    "who": {
+      "title": "Who sees it",
+      "text": "Only the gym's competition staff see your birthday, phone, email, city, experience and grade. They are never shown on the public pages."
+    },
+    "public": {
+      "title": "What is public",
+      "text": "Your name, bib number, category, club and results are shown on the website once staff confirm your entry."
+    },
+    "howLong": {
+      "title": "How long we keep it",
+      "text": "A sign-up that is not confirmed by email is deleted after a few days. Your entry and results stay with the competition's results, so future editions can show your history."
+    },
+    "rights": {
+      "title": "Your rights",
+      "text": "Under the Turkish Personal Data Protection Law (KVKK, No. 6698) you can ask to see, correct or delete your data. Ask the staff at the desk or contact the gym."
+    }
   }
 }
